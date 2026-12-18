@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | ALGIGILA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- BACKSOUND MUSIC -->
+    <div class="music-player">
+        <audio id="backsound" loop>
+            <source src="audio/Rumahsakit - Kuning (Official Lyric Video).mp3" type="audio/mpeg">
+            Browser kamu tidak mendukung audio.
+        </audio>
+
+        <button id="musicButton" onclick="toggleMusic()">
+            <span id="musicIcon">▶</span>
+            <span id="musicText">Play Music</span>
+        </button>
+    </div>
+
+    <!-- SCRIPT MUSIC -->
+    <script>
+        const music = document.getElementById("backsound");
+        const musicButton = document.getElementById("musicButton");
+        const musicIcon = document.getElementById("musicIcon");
+        const musicText = document.getElementById("musicText");
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().then(() => {
+                    musicIcon.textContent = "Ⅱ";
+                    musicText.textContent = "Pause Music";
+                }).catch((error) => {
+                    console.log("Musik gagal diputar:", error);
+                });
+            } else {
+                music.pause();
+                musicIcon.textContent = "▶";
+                musicText.textContent = "Play Music";
+            }
+        }
+
+        music.addEventListener("ended", function() {
+            musicIcon.textContent = "▶";
+            musicText.textContent = "Play Music";
+        });
+    </script>
+
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">ALGIGILA<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#project">Project</a></li>
+                <li><a href="#favorites">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <p class="subtitle">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>
+                Hello, I'm <br>
+                <span>Muhammad Alghifary</span>
+            </h1>
+
+            <h3>Student | Web Developer | Creative Person</h3>
+
+            <p class="hero-description">
+                Selamat datang di website portofolio pribadi saya.
+                Saya adalah seorang pelajar di SMK Wikrama Bogor yang memiliki ketertarikan
+                dalam dunia teknologi, desain, dan pemrograman.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#project" class="btn-primary">Project-Ku</a>
+                <a href="#contact" class="btn-outline">Contact Me</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="gambar/desain trow up.png" alt="Foto Profil">
+            <div class="image-border"></div>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT ME -->
+    <section class="section" id="about">
+
+        <div class="section-title">
+            <p>GET TO KNOW ME</p>
+            <h2>About <span>Me</span></h2>
+        </div>
+
+        <div class="about-container">
+
+            <div class="about-image">
+                <img src="gambar/1.jpeg" alt="Foto Saya">
+            </div>
+
+            <div class="about-content">
+                <h2>Perkenalkan, Saya <span>Algi</span></h2>
+
+                <p>
+                    Saya merupakan seorang pelajar jurusan
+                    Pengembangan Perangkat Lunak dan Gim (PPLG).
+                    Saya memiliki ketertarikan terhadap teknologi,
+                    pemrograman, desain, serta pengembangan website.
+                </p>
+
+                <p>
+                    Saya senang mempelajari hal baru, mengembangkan
+                    kreativitas, dan mencoba berbagai ide menjadi
+                    sebuah karya yang menarik.
+                </p>
+
+                <div class="identity">
+
+                    <div>
+                        <strong>Nama</strong>
+                        <span>Muhammad Alghifary</span>
+                    </div>
+
+                    <div>
+                        <strong>Sekolah</strong>
+                        <span>SMK Wikrama Bogor</span>
+                    </div>
+
+                    <div>
+                        <strong>Jurusan</strong>
+                        <span>PPLG</span>
+                    </div>
+
+                    <div>
+                        <strong>Hobi</strong>
+                        <span>Editing, Coding, dan Musik</span>
+                    </div>
+
+                    <div>
+                        <strong>Domisili</strong>
+                        <span>Cicurug, Kab. Sukabumi</span>
+                    </div>
+
+                    <div>
+                        <strong>Status</strong>
+                        <span>Student</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CERTIFICATES -->
+    <section class="section project-section" id="project">
+
+        <div class="section-title">
+            <p>MY CREATIONS</p>
+            <h2>My <span>Certificates</span></h2>
+            <p class="section-description">
+                Beberapa sertifikat yang pernah saya dapatkan.
+            </p>
+        </div>
+
+        <div class="project-container">
+
+            <div class="project-card">
+                <img src="gambar/sertifikat code.org1.jpg" alt="Sertifikat Code.org 1">
+
+                <div class="project-info">
+                    <span class="category">CODE.ORG</span>
+                    <h3>Code.Org</h3>
+                    <p>Pelajaran KKA.</p>
+                    <a href="gambar/sertifikat code.org1.jpg" target="_blank" class="project-link">
+                        View Certificate ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="gambar/revou.jpg" alt="Sertifikat RevoU">
+
+                <div class="project-info">
+                    <span class="category">REVOU</span>
+                    <h3>CodingCamp</h3>
+                    <p>
+                        Mengikuti program Coding Camp di RevoU.
+                    </p>
+                    <a href="gambar/revou.jpg" target="_blank" class="project-link">
+                        View Certificate ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="gambar/sertifikat code.org2.jpg" alt="Sertifikat Code.org 2">
+
+                <div class="project-info">
+                    <span class="category">CODE.ORG</span>
+                    <h3>Code.Org</h3>
+                    <p>Pelajaran KKA.</p>
+                    <a href="gambar/sertifikat code.org2.jpg" target="_blank" class="project-link">
+                        View Certificate ↗
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- MY PROJECTS -->
+    <section class="section" id="favorites">
+
+        <div class="section-title">
+            <p>MY CREATIONS</p>
+            <h2>My <span>Projects</span></h2>
+            <p class="section-description">
+                Beberapa project yang pernah saya buat selama proses belajar.
+            </p>
+        </div>
+
+        <div class="music-container">
+
+            <div class="music-card">
+                <img src="gambar/image.png" alt="Project Pertama">
+
+                <div class="music-info">
+                    <h3>To-Do list</h3>
+                    <p>Website to-do list yang saya buat saat mengikuti program RevoU.</p>
+                    <span>Html · Css · Javascript</span>
+                </div>
+            </div>
+
+            <div class="music-card">
+                <img src="gambar/Desktop - 2.png" alt="Project Kedua">
+
+                <div class="music-info">
+                    <h3>Design Ui/Ux</h3>
+                    <p>Project desain login page.</p>
+                    <span>Figma</span>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- FAVORITE APPS -->
+        <div class="section-title app-title">
+            <p>MY SKILLS</p>
+            <h2>the programming language <span>I am currently learning</span></h2>
+        </div>
+
+        <div class="app-container">
+
+            <div class="app-card">
+                <img src="gambar/html.png" alt="Visual Studio Code">
+                <h3>Html</h3>
+                <p>Bahasa Markup standar untuk menyusun struktur dan konten halaman web</p>
+                <p>agar dapat ditampilkan di browser.</p>
+            </div>
+
+            <div class="app-card">
+                <img src="gambar/js.png" alt="Spotify">
+                <h3>Javascript</h3>
+                <p>Bahasa pemrograman utama di web yang membuat halaman situs menjadi</p>
+                <p>interaktif dan dinamis.</p>
+            </div>
+
+            <div class="app-card">
+                <img src="gambar/css.png" alt="Canva">
+                <h3>Css</h3>
+                <p>Bahasa style sheet yang dipakai untuk mengatur tampilan visual halaman web</p>
+                <p>seperti warna, jenis huruf, ukuran, spasi, tata letak, dan animasi pada struktur</p>
+                <p>dokumen seperti Html.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+
+        <div class="section-title">
+            <p>LET'S CONNECT</p>
+            <h2>Contact <span>Me</span></h2>
+            <p class="section-description">
+                Jangan ragu untuk menghubungi saya melalui
+                kontak yang tersedia di bawah ini.
+            </p>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-card">
+                <div class="contact-icon">✉</div>
+                <h3>Email</h3>
+                <p>alghfryqt@gmail.com</p>
+                <a href="mailto:alghfryqt@gmail.com">
+                    Send Email ↗
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">◎</div>
+                <h3>Instagram</h3>
+                <p>@_algigila</p>
+                <a href="https://instagram.com/_algigila" target="_blank">
+                    Visit Instagram ↗
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">☎</div>
+                <h3>WhatsApp</h3>
+                <p>083183627607</p>
+                <a href="https://wa.me/6283183627607" target="_blank">
+                    Chat Me ↗
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>ALGIGILA<span>.</span></h2>
+
+        <p>
+            Designed & Created by Muhammad Alghifary
+        </p>
+
+        <p class="copyright">
+            © 2026 All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>
